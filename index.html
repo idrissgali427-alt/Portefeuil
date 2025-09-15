@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tableau de bord de GaliBusiness Banque pour gérer votre portefeuille électronique, chiffre d'affaire et analyser vos données financières.">
+    <title>GaliBusiness Banque - Tableau de Bord</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2 class="logo">GaliBusiness</h2>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#tableau-de-bord" class="nav-link active" data-target="tableau-de-bord"><i class="fas fa-chart-bar"></i>Tableau de Bord</a></li>
+                    <li><a href="#portefeuille" class="nav-link" data-target="portefeuille"><i class="fas fa-wallet"></i>Portefeuille Électronique</a></li>
+                    <li><a href="#chiffre-affaire" class="nav-link" data-target="chiffre-affaire"><i class="fas fa-chart-line"></i>Chiffre d'Affaire</a></li>
+                    <li><a href="#retrait" class="nav-link" data-target="retrait"><i class="fas fa-money-bill-wave"></i>Retraits</a></li>
+                    <li><a href="#bilan" class="nav-link" data-target="bilan"><i class="fas fa-file-invoice-dollar"></i>Bilan</a></li>
+                    <li><a href="#diagramme" class="nav-link" data-target="diagramme"><i class="fas fa-chart-pie"></i>Diagrammes</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Tableau de Bord</h1>
+                    <p class="subtitle">Bienvenue, <input type="text" id="banker-name" placeholder="Nom du Banquier"></p>
+                </div>
+                <div class="header-right">
+                    <span id="datetime"></span>
+                </div>
+            </header>
+
+            <main class="content-wrapper">
+                <section id="tableau-de-bord" class="content-section active">
+                    <div class="section-header">
+                        <h2>Tableau de Bord Général 📊</h2>
+                    </div>
+                    <form id="dashboard-filter-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dashboard-mois">Mois:</label>
+                                <input type="month" id="dashboard-mois">
+                            </div>
+                            <div class="form-group">
+                                <label for="dashboard-annee">Année:</label>
+                                <input type="number" id="dashboard-annee">
+                            </div>
+                            <button type="submit" class="btn"><i class="fas fa-filter"></i> Filtrer</button>
+                        </div>
+                    </form>
+                    <div class="dashboard-summary">
+                        <div class="info-card">
+                            <i class="fas fa-wallet icon"></i>
+                            <div class="card-content">
+                                <p>Solde du Portefeuille:</p>
+                                <span id="dashboard-portefeuille" class="amount">0 XAF</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-coins icon"></i>
+                            <div class="card-content">
+                                <p>Solde de l'Épargne CA:</p>
+                                <span id="dashboard-ca-epargne" class="amount">0 XAF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="imprimer-dashboard-btn" class="btn btn-print"><i class="fas fa-print"></i> Imprimer le Rapport</button>
+                </section>
+                
+                <section id="portefeuille" class="content-section">
+                    <div class="section-header">
+                        <h2>Portefeuille Électronique 💰</h2>
+                    </div>
+                    <div class="info-card-container">
+                        <div class="info-card">
+                            <i class="fas fa-piggy-bank icon"></i>
+                            <div class="card-content">
+                                <p>Solde Total:</p>
+                                <span id="montant-total" class="amount">0 XAF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="portefeuille-form" class="transaction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rapport-numero">N° Rapport:</label>
+                                <input type="text" id="rapport-numero" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="montant">Montant:</label>
+                                <input type="number" id="montant" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mois">Mois:</label>
+                                <input type="month" id="mois" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="annee">Année:</label>
+                                <input type="number" id="annee" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-plus-circle"></i> Enregistrer</button>
+                    </form>
+                    <div class="table-container">
+                        <h3>Historique des Transactions</h3>
+                        <table id="portefeuille-table">
+                            <thead>
+                                <tr>
+                                    <th>N° Rapport</th>
+                                    <th>Montant</th>
+                                    <th>Mois</th>
+                                    <th>Année</th>
+                                    <th>Nom du Banquier</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="chiffre-affaire" class="content-section">
+                    <div class="section-header">
+                        <h2>Chiffre d'Affaire 📈</h2>
+                    </div>
+                    <div class="info-card-container">
+                        <div class="info-card">
+                            <i class="fas fa-coins icon"></i>
+                            <div class="card-content">
+                                <p>Montant à Épargner:</p>
+                                <span id="montant-epargner" class="amount">0 XAF</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-chart-bar icon"></i>
+                            <div class="card-content">
+                                <p>Montant à Investir:</p>
+                                <span id="montant-investir" class="amount">0 XAF</span>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-hand-holding-usd icon"></i>
+                            <div class="card-content">
+                                <p>Montant en Réserve:</p>
+                                <span id="montant-reserve" class="amount">0 XAF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="chiffre-affaire-form" class="transaction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ca-rapport">Rapport:</label>
+                                <input type="text" id="ca-rapport" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="chiffre-affaire-input">Chiffre d'Affaire:</label>
+                                <input type="number" id="chiffre-affaire-input" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ca-date">Date:</label>
+                                <input type="date" id="ca-date" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-plus-circle"></i> Enregistrer</button>
+                    </form>
+                    <div class="table-container">
+                        <h3>Détails du Chiffre d'Affaire</h3>
+                        <table id="chiffre-affaire-table">
+                            <thead>
+                                <tr>
+                                    <th>Rapport</th>
+                                    <th>Chiffre d'Affaire</th>
+                                    <th>Date</th>
+                                    <th>Montant Épargné</th>
+                                    <th>Montant Investi</th>
+                                    <th>Montant en Réserve</th>
+                                    <th>Nom du Banquier</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <section id="retrait" class="content-section">
+                    <div class="section-header">
+                        <h2>Retraits 💸</h2>
+                    </div>
+                    <form id="retrait-form" class="transaction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="retrait-date">Date:</label>
+                                <input type="date" id="retrait-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="retrait-portefeuille">Retrait Portefeuille:</label>
+                                <input type="number" id="retrait-portefeuille" value="0" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="retrait-ca">Retrait Chiffre d'Affaire:</label>
+                                <input type="number" id="retrait-ca" value="0" min="0">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-minus-circle"></i> Effectuer le Retrait</button>
+                    </form>
+                    <div class="table-container">
+                        <h3>Historique des Retraits</h3>
+                        <table id="retrait-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Retrait Portefeuille</th>
+                                    <th>Retrait Chiffre d'Affaire</th>
+                                    <th>Nom du Banquier</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="bilan" class="content-section">
+                    <div class="section-header">
+                        <h2>Bilan Mensuel 🧾</h2>
+                    </div>
+                    <form id="bilan-form" class="transaction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bilan-mois">Mois:</label>
+                                <input type="month" id="bilan-mois" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bilan-annee">Année:</label>
+                                <input type="number" id="bilan-annee" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-chart-pie"></i> Générer le Bilan</button>
+                        <button type="button" id="imprimer-bilan-btn" class="btn"><i class="fas fa-print"></i> Imprimer le Bilan</button>
+                    </form>
+                    <div class="bilan-details">
+                        <div class="bilan-summary">
+                            <h3>Synthèse du Bilan</h3>
+                            <p><strong>Total des Dépôts Portefeuille:</strong> <span id="bilan-depots-portefeuille">0 XAF</span></p>
+                            <p><strong>Total des Retraits Portefeuille:</strong> <span id="bilan-retraits-portefeuille">0 XAF</span></p>
+                            <p><strong>Total des Dépôts Chiffre d'Affaire:</strong> <span id="bilan-depots-ca">0 XAF</span></p>
+                            <p><strong>Total des Retraits Chiffre d'Affaire:</strong> <span id="bilan-retraits-ca">0 XAF</span></p>
+                            <p><strong>Solde final du mois (Portefeuille):</strong> <span id="bilan-solde-portefeuille">0 XAF</span></p>
+                            <p><strong>Solde final du mois (Épargne CA):</strong> <span id="bilan-solde-epargne-ca">0 XAF</span></p>
+                        </div>
+                        <div class="bilan-conseils">
+                            <h3>Conseils Automatiques 💡</h3>
+                            <p id="bilan-conseils-texte">
+                                {/* Les conseils seront générés ici par JavaScript */}
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="diagramme" class="content-section">
+                    <div class="section-header">
+                        <h2>Diagrammes Analytiques 📊</h2>
+                    </div>
+                    <div class="diagram-container">
+                        <div class="chart-wrapper">
+                            <h3>Répartition des Dépenses</h3>
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+                        <div class="chart-wrapper">
+                            <h3>Chiffre d'Affaire par Rapport</h3>
+                            <canvas id="caChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
